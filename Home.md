@@ -1,8 +1,22 @@
+Git cannot lock ref 'HEAD': unable to resolve reference HEAD
+
+git gc
+
+git fsck --full
+
+git symbolic-ref HEAD refs/heads/master
 
 
-try a git gc? – hjpotter92 Aug 20 '16 at 20:19
-@hjpotter92 I ran it. Can you check my edit? – Jake Miller Aug 20 '16 at 22:11
-Try git fsck --full now. Also go through stackoverflow.com/a/20264177/1190388 – hjpotter92 Aug 20 '16 at 22:17
-1
-may be you have lost the HEAD. Recreate it using echo ref: refs/heads/master >.git/HEAD – Rohan Khude Aug 21 '16 at 18:02
-or use git symbolic-ref HEAD refs/heads/master for newer version of github – Rohan Khude
+rm -rf .git
+
+
+删除有问题的refs，可以直接在.git/refs下面根据错误提示删除对应的refs文件，比如这个就是需要删除
+
+refs/remotes/origin/git/yousa/feature_01文件（嫌麻烦直接删除整个refs目录也行）
+
+使用git命令删除相应refs文件，git update-ref -d refs/remotes/origin/git/yousa/feature_01
+
+简单粗暴强行git pull，执行git pull -p
+
+
+
